@@ -49,6 +49,7 @@ id tvPhone
 id tvPhoneDetail
 id tvRegister
 id tvTitle
+id tvUserEmail
 layout activity_add_edit_contact
 layout activity_contact_detail
 layout activity_login

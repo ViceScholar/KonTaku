@@ -57,6 +57,23 @@
                     }
                 },
                 {
+                    "source": "C:\\Users\\user\\.gradle\\caches\\9.0-milestone-1\\transforms\\ed16b780794254f7f6f530f2b59c2f9d\\transformed\\jetified-play-services-basement-18.1.0\\res\\values-fr\\values.xml",
+                    "from": {
+                        "startLines": "4",
+                        "startColumns": "0",
+                        "startOffsets": "195",
+                        "endColumns": "160",
+                        "endOffsets": "355"
+                    },
+                    "to": {
+                        "startLines": "49",
+                        "startColumns": "4",
+                        "startOffsets": "4899",
+                        "endColumns": "164",
+                        "endOffsets": "5059"
+                    }
+                },
+                {
                     "source": "C:\\Users\\user\\.gradle\\caches\\9.0-milestone-1\\transforms\\7ccbb45231dca23f5b50213ed78f0180\\transformed\\core-1.9.0\\res\\values-fr\\values-fr.xml",
                     "from": {
                         "startLines": "2",
@@ -74,24 +91,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\user\\.gradle\\caches\\9.0-milestone-1\\transforms\\d23515392f6e3a5289f4943b9ebb909a\\transformed\\play-services-basement-18.1.0\\res\\values-fr\\values.xml",
-                    "from": {
-                        "startLines": "4",
-                        "startColumns": "0",
-                        "startOffsets": "195",
-                        "endColumns": "160",
-                        "endOffsets": "355"
-                    },
-                    "to": {
-                        "startLines": "49",
-                        "startColumns": "4",
-                        "startOffsets": "4899",
-                        "endColumns": "164",
-                        "endOffsets": "5059"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\user\\.gradle\\caches\\9.0-milestone-1\\transforms\\aea36ae59786a5e0e06327f9c2e471c9\\transformed\\play-services-base-18.1.0\\res\\values-fr\\values.xml",
+                    "source": "C:\\Users\\user\\.gradle\\caches\\9.0-milestone-1\\transforms\\aedc600737f579cdce38551a6c4d420e\\transformed\\jetified-play-services-base-18.1.0\\res\\values-fr\\values.xml",
                     "from": {
                         "startLines": "4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20",
                         "startColumns": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",

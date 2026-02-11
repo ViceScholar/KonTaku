@@ -3638,6 +3638,7 @@ int id tvPhone 0x7f080202
 int id tvPhoneDetail 0x7f080203
 int id tvRegister 0x7f080204
 int id tvTitle 0x7f080205
+int id tvUserEmail 0x7f08021e
 int id unchecked 0x7f080206
 int id uniform 0x7f080207
 int id unlabeled 0x7f080208

@@ -7,6 +7,7 @@ import android.text.TextWatcher;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -33,15 +34,16 @@ public class MainActivity extends AppCompatActivity {
     private ContactAdapter adapter;
     private List<Contact> paramContactList; // Full list from DB
     private List<Contact> displayContactList; // Filtered list
-    
+
     private FirebaseAuth mAuth;
     private DatabaseReference mDatabase;
-    
+
     private EditText etSearch;
     private ChipGroup chipGroup;
     private ImageView ivLogout;
     private FloatingActionButton fabAdd;
-    
+    private TextView tvUserEmail;
+
     private String currentCategoryFilter = "All"; // "All", "Favorites", "Work", "Personal", "Family"
 
     @Override
@@ -55,9 +57,10 @@ public class MainActivity extends AppCompatActivity {
             finish();
             return;
         }
-        
+
         String userId = mAuth.getCurrentUser().getUid();
         mDatabase = FirebaseDatabase.getInstance().getReference("contacts").child(userId);
+        mDatabase.keepSynced(true);
 
         // Init views
         recyclerView = findViewById(R.id.recyclerView);
@@ -65,6 +68,12 @@ public class MainActivity extends AppCompatActivity {
         chipGroup = findViewById(R.id.chipGroup);
         ivLogout = findViewById(R.id.ivLogout);
         fabAdd = findViewById(R.id.fabAdd);
+        tvUserEmail = findViewById(R.id.tvUserEmail);
+
+        // Display the connected user's email
+        if (mAuth.getCurrentUser().getEmail() != null) {
+            tvUserEmail.setText(mAuth.getCurrentUser().getEmail());
+        }
 
         // Setup RecyclerView
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -83,20 +92,24 @@ public class MainActivity extends AppCompatActivity {
         // Search Logic
         etSearch.addTextChangedListener(new TextWatcher() {
             @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 filter(s.toString());
             }
+
             @Override
-            public void afterTextChanged(Editable s) {}
+            public void afterTextChanged(Editable s) {
+            }
         });
 
         // Filter Logic
         chipGroup.setOnCheckedChangeListener((group, checkedId) -> {
             if (checkedId == -1) {
                 // If nothing selected, default to All
-                currentCategoryFilter = "All"; 
+                currentCategoryFilter = "All";
             } else {
                 Chip chip = findViewById(checkedId);
                 if (chip != null) {
@@ -147,9 +160,9 @@ public class MainActivity extends AppCompatActivity {
         List<Contact> filtered = new ArrayList<>();
 
         for (Contact c : paramContactList) {
-            boolean matchesSearch = c.getName().toLowerCase().contains(lowerQuery) || 
-                                    (c.getPhone() != null && c.getPhone().contains(lowerQuery));
-            
+            boolean matchesSearch = c.getName().toLowerCase().contains(lowerQuery) ||
+                    (c.getPhone() != null && c.getPhone().contains(lowerQuery));
+
             boolean matchesCategory = true;
             if (currentCategoryFilter.equals("Favorites")) {
                 matchesCategory = c.isFavorite();
@@ -161,7 +174,7 @@ public class MainActivity extends AppCompatActivity {
                 filtered.add(c);
             }
         }
-        
+
         displayContactList.clear();
         displayContactList.addAll(filtered);
         adapter.notifyDataSetChanged();
