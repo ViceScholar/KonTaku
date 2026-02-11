@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gcm_defaultSenderId" translatable="false">233189798763</string>
+    <string name="google_api_key" translatable="false">AIzaSyBCXx53FtywFu2Jz_8tibg1WstqZWCdWPI</string>
+    <string name="google_app_id" translatable="false">1:233189798763:android:2e4186247a2b325326d22e</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyBCXx53FtywFu2Jz_8tibg1WstqZWCdWPI</string>
+    <string name="google_storage_bucket" translatable="false">kontaku-19742.firebasestorage.app</string>
+    <string name="project_id" translatable="false">kontaku-19742</string>
+</resources>
