@@ -36,7 +36,7 @@ An Android contacts management app built with Java and Firebase. Users can regis
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/VincentSolworx-Olar/KonTaku.git
+git clone https://github.com/ViceScholar/KonTaku.git
 cd KonTaku
 ```
 
